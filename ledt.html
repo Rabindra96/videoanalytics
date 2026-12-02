@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link type="text/css" rel="stylesheet" href="https://localhost:8469/resources/css/led/index.css">
+  <script type="text/javascript" src="https://localhost:8469/resources/js/led/es6-promise.auto.js"></script>
+  <script src="https://localhost:8469/resources/js/led/dat.gui.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <body class="has-background-light">
+  <div class="canvas-wrapper has-background-white">
+    <canvas id="led"></canvas>
+  </div>
+  <script type="text/javascript" src="https://localhost:8469/resources/js/led/signboard.js"></script>
+  <script type="text/javascript">
+
+  const signboard = new SignBoard("#led", "https://localhost:8469/app/led/Astronaut.mp4/mp4", {
+         src : "https://localhost:8469/app/led/Astronaut.mp4/mp4",       
+      contentType: "video",
+      objectFit: "cover",
+      emission : 1.5,
+      dissipation : 0.5,
+      bulbSize : 0.7,
+      textPadding: [5, 15, 10, 15],
+      scrollSpeed: 0
+    });
+    const gui = new dat.GUI({ name: "Controls" });
+    gui.add(signboard, "objectFit", SignBoard.OBJECT_FIT);
+    gui.add(signboard, "frameRate", 1, 128, 1);
+    gui.add(signboard, "tileSize", 1, 64, 1);
+    gui.add(signboard, "emission", 0.1, 5, 0.01);
+    gui.add(signboard, "dissipation", 0.1, 2, 0.01);
+    gui.add(signboard, "bulbSize", 0.1, 2.5, 0.01);
+    gui.add(signboard, "scrollSpeed", 0, 2.5, 0.01);
+
+  </script>
+</body>
+</html>
